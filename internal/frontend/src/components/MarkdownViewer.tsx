@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useCallback, useMemo } fr
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import remarkWikilink from "../utils/remarkWikilink";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import rehypeSlug from "rehype-slug";
@@ -528,7 +529,7 @@ export function MarkdownViewer({
       <>
         {parsed && <FrontmatterBlock yaml={parsed.yaml} />}
         <Markdown
-          remarkPlugins={[remarkGfm, remarkMath]}
+          remarkPlugins={[remarkGfm, remarkMath, remarkWikilink]}
           rehypePlugins={[
             rehypeRaw,
             [rehypeSanitize, sanitizeSchema],
